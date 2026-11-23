@@ -1,5 +1,5 @@
 ## define variables
-fasta=/data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.primary_assembly.fa
+fasta=/cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.primary_assembly.fa
 readdir=/cellfile/DATASETS/Mouse/Kidney/Chip-seq/Bulk/In-house/ChIPseq_Wt1_Martin2014_collaborator/Data/fastq
 mapdir=/cellfile/DATASETS/Mouse/Kidney/Chip-seq/Bulk/In-house/ChIPseq_Wt1_Martin2014_collaborator/Data/bam
 samples=$(ls  $readdir/*.fastq)
@@ -7,8 +7,8 @@ MINMAPQ=30
 
 ## Mapping with BWA 
 { # build bwa index
-bwa index /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.primary_assembly.fa
-cd /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/
+bwa index /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.primary_assembly.fa
+cd /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/
 
 # mapping
 for fq in $samples;
@@ -230,9 +230,9 @@ done
 
 # ###### HOMER motif analysis ##########
 # { 
-# PATH=$PATH:/data/public/tpadvits/SOFT/homer.v4.9.1/bin
+# PATH=$PATH:/cellfile/datapublic/tpadvits/SOFT/homer.v4.9.1/bin
 # 
-# mot_dir=/data/public/tpadvits/global_data/motif_analysis
+# mot_dir=/cellfile/datapublic/tpadvits/ANNOTATIONS/motif_analysis
 # 
 # # /cellfile/datapublic/tpadvits/SOFT/homer.v4.9.1/bin/findMotifsGenome.pl $mapdir/pseudo_rep/MACSp0.01_ppr_idr0.05_UCSC.csv mm10 $mapdir/pseudo_rep/HOMER/WT1martin_HOCOMOCO_HOMER2 -size 200 -len 8,10,12,14 -p 32 -mcheck $mot_dir/HOCOMOCOv11mouse_HOMER_all.motif -mknown $mot_dir/HOCOMOCOv11mouse_HOMER_all.motif 
 # 
@@ -259,10 +259,10 @@ macs2 callpeak -t $mapdir/SN7640223_16878_ChipWt1wtF0513Rep3_MAPQ30filtSE.bam $m
 # bedgraph coverage normalized to input
 macs2 bdgcmp -t $mapdir/Wt1wt_normRep_treat_pileup.bdg -c $mapdir/Wt1wt_normRep_control_lambda.bdg -o $mapdir/Wt1wt_IPoverInput_repFE.bdg -m FE
 # bedgraph to bigwig using UCSC utility
-/data/user/tpadvits/BIOSOFT/UCSCutils/bedGraphToBigWig $mapdir/Wt1wt_IPoverInput_repFE.bdg /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/chrNameLength.txt $mapdir/Wt1wt_normSignal_rep.bw
+/data/user/tpadvits/BIOSOFT/UCSCutils/bedGraphToBigWig $mapdir/Wt1wt_IPoverInput_repFE.bdg /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/chrNameLength.txt $mapdir/Wt1wt_normSignal_rep.bw
 
 ## Wt1het
 macs2 callpeak -t $mapdir/SN7640223_16876_ChipWt1hetF0513Rep3_MAPQ30filtSE.bam $mapdir/SN7640285_29526_ChipWt1hetI2013Rep1_MAPQ30filtSE.bam -c   $mapdir/WT1het_input_merged.bam $mapdir/SN7640223_16877_InputWt1hetRep3_MAPQ30filtSE.bam $mapdir/SN7640285_29527_InputWt1hetRep1_MAPQ30filtSE.bam  -B --nomodel --extsize 147 --SPMR -g mm --keep-dup 2 -n  $mapdir/Wt1het_normRep
 macs2 bdgcmp -t $mapdir/Wt1het_normRep_treat_pileup.bdg -c $mapdir/Wt1het_normRep_control_lambda.bdg -o $mapdir/Wt1het_IPoverInput_repFE.bdg -m FE
-/data/user/tpadvits/BIOSOFT/UCSCutils/bedGraphToBigWig $mapdir/Wt1het_IPoverInput_repFE.bdg /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/chrNameLength.txt $mapdir/Wt1het_normSignal_rep.bw
+/data/user/tpadvits/BIOSOFT/UCSCutils/bedGraphToBigWig $mapdir/Wt1het_IPoverInput_repFE.bdg /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/chrNameLength.txt $mapdir/Wt1het_normSignal_rep.bw
 

@@ -28,7 +28,7 @@
 # bash /cellfile/PROJECTS/podocyte_wt1_trn/trn_inference_TimPadvitski/Code/archive/MiraldiWay/Genrich.sh
 # setenv("R_LIBS_USER","/cellfile/datapublic/tpadvits/SOFT/RLibs/R-3.4.2/")
 # module load R
-# module use /data/public/tpadvits/global_data/MyModules
+# module use /cellfile/datapublic/tpadvits/ANNOTATIONS/MyModules
 # module load R/R-3.4.2tpadvits
 # which R
 

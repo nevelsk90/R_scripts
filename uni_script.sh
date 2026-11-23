@@ -61,7 +61,7 @@ fastq-dump --outdir ~/ws/Podocyte_data/RNA_seq/WT1_RNAseq --split-3 --skip-techn
 fastq-dump --outdir ~/ws/Podocyte_data/RNA_seq/WT1_RNAseq --split-3 --skip-technical -I -W  SRR1703431
 
 PATH=$PATH:~/BIOSOFT/kallisto_linux-v0.43.0
-kallisto index --make-unique -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.introns_only.idx /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/introns/introns_small.fa
+kallisto index --make-unique -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.introns_only.idx /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/introns/introns_small.fa
 
 data_dir=/data/public/tpadvits/PROJECTS/PodocytePJ/RNA_seq/WT1/glomeruli_Ribo_minus/trimmed
 index=/data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.introns_only.idx
@@ -115,7 +115,7 @@ pear --threads 11 -f SN7640223_16881_InputWt1wtRep1_1_sequence.fq.gz -r SN764022
 
 ##### c elegans vhl1 analysis
 PATH=$PATH:~/BIOSOFT/kallisto_linux-v0.43.0
-kallisto index -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Celegans.WBcel235.cdna_ncRNA.all.idx /data/public/tpadvits/global_data/Genome_annot/c_elegans/Caenorhabditis_elegans.WBcel235.cdna_ncRNA.all.fa
+kallisto index -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Celegans.WBcel235.cdna_ncRNA.all.idx /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/c_elegans/Caenorhabditis_elegans.WBcel235.cdna_ncRNA.all.fa
 
 
 data_dir=/cellfile/DATASETS/C_Elegans/Whole_organism/Transcriptomics/Bulk/In_house/RNAseq_aging_timecourse_polyA/Data/fastq
@@ -144,14 +144,14 @@ kallisto quant -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Celegans.WB
 
 ###########################
 ## build bowtie indexes for mouse
-bowtie2-build /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.chromosome.1.fa /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/bowtie_index/Mus_musculus.GRCm38.dna.primary
+bowtie2-build /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.dna.chromosome.1.fa /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/bowtie_index/Mus_musculus.GRCm38.dna.primary
 
 
 ##########################################
 ### run pipeline_1 for mapping and QC ####
 sbatch /data/public/tpadvits/PROJECTS/PodocytePJ/Chip_seq/Pipeline/pipeline_1.slurm 29  /cellfile/DATASETS/Mouse/Kidney/Chip-seq/Bulk/In-house/ChIPseq_Wt1_Tead1_Wt1hetdel/analysis/Wt1/bifacility.uni-koeln.de /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/bowtie_index/Mus_musculus.GRCm38.dna.primary /cellfile/DATASETS/Mouse/Kidney/Chip-seq/Bulk/In-house/ChIPseq_Wt1_Tead1_Wt1hetdel/analysis/Wt1/mapping_QC_results
 
-    adapters="/data/public/tpadvits/global_data/adapters/TruSeq3-SE.fa:2:30:12"
+    adapters="/cellfile/datapublic/tpadvits/ANNOTATIONS/adapters/TruSeq3-SE.fa:2:30:12"
   
 java -jar /cellfile/datapublic/tpadvits/SOFT/Trimmomatic-0.36/trimmomatic-0.36.jar SE -threads 8 -trimlog /data/public/tpadvits/PROJECTS/PodocytePJ/Chip_seq/WT1/mapping_QC_result/fastq_filtered2/SN7640285_29524_ChIPWt1wtF0513Rep2_trimmed.log -$score /cellfile/DATASETS/Mouse/Kidney/Chip_seq/Bulk/In_house/ChIPseq_Wt1_Tead1_Wt1hetdel/Data/fastq/Wt1/SN7640285_29524_ChIPWt1wtF0513Rep2_1_sequence.fq.gz /data/public/tpadvits/PROJECTS/PodocytePJ/Chip_seq/WT1/mapping_QC_result/fastq_filtered2/SN7640285_29524_ChIPWt1wtF0513Rep2_filtered ILLUMINACLIP:$adapters $options
 
@@ -219,7 +219,7 @@ NAME="WT1_het_SE_14.06.17"
     
 ## eRNA analysis
 # get bed file with all intrones excluding intersections with exones and 3' 5' UTRs
-dir=/data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38
+dir=/cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38
 cd /data/user/tpadvits/PROJECTS/MARTIN_PJ/Chipseq_analysis/WT1/Chipseq_RNAseq_integ/eRNA_analysis
 cat /data/user/tpadvits/PROJECTS/MARTIN_PJ/Chipseq_analysis/WT1/Chipseq_RNAseq_integ/eRNA_analysis/WT1peaks_hetwt_cons.bed | bedtools sort |  bedtools subtract -a stdin -b $dir/GRCm38_GENCODE_VM11_comrehensive_exones.bed | bedtools subtract -a stdin -b $dir/GRCm38_GENCODE_VM11_comprehensive_3prim.bed | bedtools subtract -a stdin -b $dir/GRCm38_GENCODE_VM11_comprehensive_5prim.bed | bedtools subtract -a stdin -b $dir/GRCm38_GENCODE_VM11_comrehensive_intrones.bed | bedtools sort > GRCm38_WT1peaks_hetwtcons.bed
 
@@ -245,7 +245,7 @@ done
 
 
 
-kallisto index --make-unique -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.cDNAncRNA_WT1.idx /data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.cdna_ncRNA_WT1.fa
+kallisto index --make-unique -i /data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.cDNAncRNA_WT1.idx /cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/Mus_musculus.GRCm38.cdna_ncRNA_WT1.fa
 
 data_dir=/data/public/tpadvits/PROJECTS/PodocytePJ/RNA_seq/WT1/glomeruli_Ribo_minus/trimmed
 index=/data/user/tpadvits/BIOSOFT/kallisto_linux-v0.43.0/Mmus.GRCm38.cDNAncRNA_WT1.idx

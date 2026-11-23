@@ -56,7 +56,7 @@ PCA_heatm_plot=function(count_table, sampleNames=NA,
 }
 
 # ## file for UCSC <> ENSEMBLE chromosome name conversion
-# chrUCSCtoENSEMBLE <- read.table("/data/public/tpadvits/global_data/Genome_annot/mus_musculus/GRCm38/ensembTOucsc_chromname.txt",sep="\t")
+# chrUCSCtoENSEMBLE <- read.table("/cellfile/datapublic/tpadvits/ANNOTATIONS/Genome_annot/mus_musculus/GRCm38/ensembTOucsc_chromname.txt",sep="\t")
 
 ### TFtarget caler from bed file
 TFtgClosGene_func <- function( bedFile , glvl=F ,
