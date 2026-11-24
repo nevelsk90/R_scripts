@@ -13,5 +13,5 @@ nextflow run nf-core/fetchngs \
    -r 1.12.0 \
    -profile docker \
    --input "/cellfile/DATASETS/Mouse/Kidney/Transcriptomics/Bulk/Public/glomerular_circadian_PRJEB67585/Data/ids.csv" \
-   --outdir "/cellfile/tpadvits/PROJECTS/PodocytePJ/RNA_seq/Public_data/Mouse_data/glomerular_circadian_PRJEB67585/FASTA" \
+   --outdir "/cellfile/DATASETS/Mouse/Kidney/Transcriptomics/Bulk/Public/glomerular_circadian_PRJEB67585/Data/FASTA" \
    -resume
