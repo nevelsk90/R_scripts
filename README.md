@@ -28,8 +28,35 @@
 * induction_repression_functions.R - induction / repression time points in time series
 * example_module.R - minimal Shiny module example
 
+## Mapping (bulk RNA-seq): the current lab protocol
+All settings live in `mapping/mapping.conf`: STAR binary and version, index per species, threads, BAM sort
+memory, strand rule. Projects never hardcode an index or a STAR path; they call the script with a species key.
+
+    bash /cellfile/datapublic/tpadvits/PROJECTS/utility.SCRIPTS/mapping/star_bulk_rnaseq.sh samples.tsv mouse star_out
+
+* `mapping/star_bulk_rnaseq.sh` - STAR (`--twopassMode Basic --quantMode GeneCounts`), strand detected from
+  the data (column 3/4 if it holds > 80 % of stranded counts, else 2), `gene_counts.tsv` matrix,
+  `strand_check.tsv`, `mapping_provenance.txt` (R_scripts commit, STAR version, index, genome, GTF, strand,
+  command). A rerun skips samples already mapped. `star_bulk_rnaseq.sh` in the root forwards to it.
+* `mapping/read_star_counts.R` - `read_star_counts(dir, symbols = TRUE)`: counts into R, symbols from the
+  index's `geneInfo.tab`; also reads older output (ReadsPerGene tables only).
+* Sample sheet: tab-separated `sample  r1  r2` with header; `r2` = NA for single-end.
+
+Changing a setting: edit `mapping.conf`, commit, push, then update the WS23 checkout
+(`/cellfile/datapublic/tpadvits/PROJECTS/utility.SCRIPTS`, `git merge --ff-only`). Old results keep their
+`mapping_provenance.txt`.
+
+Index build (once per genome + annotation; STAR version of mapping.conf), e.g. mouse GRCm39, Ensembl 107:
+
+    STAR --runMode genomeGenerate --runThreadN 12 \
+      --genomeDir $ANNOT/mus_musculus/STAR_index/Mus_musculus.GRCm39 \
+      --genomeFastaFiles $ANNOT/mus_musculus/Mus_musculus.GRCm39.dna.toplevel.fa \
+      --sjdbGTFfile $ANNOT/mus_musculus/Mus_musculus.GRCm39.107.gtf --sjdbOverhang 149
+
+Human GRCh38.107: genome `/cellfile/genome_assemblies/Homo_sapiens.GRCh38.dna.primary_assembly.fa`, GTF
+`$ANNOT/homo_sapiens/Homo_sapiens.GRCh38.107.gtf`. A new index goes into mapping.conf as `INDEX_<species>=`.
+
 ## Shell / pipelines
-* star_bulk_rnaseq.sh - STAR index + mapping for bulk RNA-seq
 * QuantSalmon_script.sh - Salmon quantification from a docker image
 * Genrich_script.sh - ChIP/ATAC peak calling with Genrich
 * get_SRR_data.sh - download SRA runs listed in SRR_Acc_List.txt
